@@ -35,9 +35,10 @@ contract CMRToken is ERC20, ERC20Burnable, ERC20Permit, ERC20Votes {
         super._update(from, to, value);
     }
 
-    /// @notice Returns the current EIP-2612 permit nonce for `owner`.
-    /// @param owner Wallet address whose next permit nonce is queried.
-    /// @return Current sequential permit nonce.
+    /// @notice Returns the current shared sequential signature nonce for `owner`, consumed by both EIP-2612 `permit` and ERC20Votes `delegateBySig` calls.
+    /// @param owner Wallet address whose next shared signature nonce is queried.
+    /// @dev A successful `delegateBySig` also advances this nonce, which can invalidate a `permit` signature generated from the previously observed value (and vice versa).
+    /// @return Current shared sequential signature nonce for permits and delegation signatures.
     function nonces(
         address owner
     ) public view override(ERC20Permit, Nonces) returns (uint256) {
