@@ -1,10 +1,5 @@
 # CMRToken — COSMORYN NETWORK (CMR)
 
-Main contract only. This folder (`cmr-deploy`) is separate from the rest of
-the project: it holds only `contracts/CMRToken.sol`, the deploy/verify
-scripts, and its own `.env`. All wallets and keys the scripts need live in
-that `.env` only — no wallet address or key is hardcoded in any script.
-
 ## Deployed — Ethereum mainnet ✅
 
 | Item | Value |
